@@ -474,7 +474,7 @@ if user_query := st.chat_input("Ask a question about your uploaded documents..."
                     temperature=temperature
                 )
 
-                retriever = st.session_state.vectorstore.as_retriever(search_kwargs={"k": 4})
+                retriever = st.session_state.vectorstore.as_retriever(search_kwargs={"k": 8})
                 retrieved_docs = retriever.invoke(user_query)
 
                 def format_docs(docs):
@@ -493,6 +493,10 @@ if user_query := st.chat_input("Ask a question about your uploaded documents..."
                         "3. If the provided Context does not explicitly contain the answer to the question, you MUST reply ONLY with the exact sentence:\n"
                         "I cannot find this information in the uploaded documents.\n"
                         "4. Do not add any explanation, apology, caveat, or extra text when the answer is missing from the Context.\n\n"
+                        "RESPONSE DEPTH & STRUCTURE (WHEN PRESENT IN CONTEXT):\n"
+                        "1. When the topic IS present in the Context, synthesize a comprehensive, detailed, and well-structured academic explanation rather than a brief 1-2 sentence summary.\n"
+                        "2. Incorporate ALL relevant concepts, definitions, intuition, step-by-step derivations, examples, and equations found across the retrieved Context chunks (without adding any ungrounded outside facts).\n"
+                        "3. Organize detailed explanations clearly using Markdown headings (e.g., ## / ###) and bullet points where appropriate.\n\n"
                         "CRITICAL LATEX FORMATTING INSTRUCTIONS FOR STREAMLIT:\n"
                         "1. ALWAYS use $ for inline math (e.g., $x = 2$).\n"
                         "2. ALWAYS use $$ for block/display math (e.g., $$y = mx + b$$).\n"
